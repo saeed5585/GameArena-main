@@ -1,0 +1,957 @@
+/* ================= GLOBAL ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    position: relative;
+
+    /* الصورة تغطي الشاشة كلها */
+    background: url('../images/hero-bg.jpg') center/cover no-repeat;
+}
+
+/* Overlay شفاف على الخلفية بدون ما يغير ألوان العناصر */
+/* Overlay شفاف على الخلفية بدون ما يغير ألوان العناصر */
+body::before {
+    content: "";
+    position: fixed;
+    /* ثابت مع الشاشة */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    /* زدنا الشدة من 0.65 لـ0.8 */
+    z-index: 0;
+    /* يكون تحت كل حاجة */
+}
+
+/* ================= NAVBAR ================= */
+/* ================= NAVBAR ================= */
+/* ================= NAVBAR ================= */
+.game-nav {
+    background: #000000;
+    /* خلفية داكنة جداً */
+    position: fixed;
+    /* ثابت فوق */
+    width: 100%;
+    top: 0;
+    z-index: 1030;
+    padding: 1rem 0;
+}
+
+.brand-text {
+    color: #C6FF00;
+    /* أخضر فاقع */
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-brand img {
+    filter: brightness(1.1);
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #C6FF00 !important;
+}
+
+.nav-icon {
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-icon:hover {
+    color: #C6FF00;
+}
+
+.sign-btn {
+    background: #C6FF00;
+    color: black;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.sign-btn:hover {
+    background: #a6db00;
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+    background: url('../images/hero-bg.jpg') center/cover no-repeat;
+    position: relative;
+    padding: 120px 0;
+}
+
+/* overlay أغمق */
+.hero-section .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    /* زدنا الشدة */
+    z-index: 1;
+}
+
+/* التأكد إن النصوص فوق الـoverlay */
+.hero-left,
+.hero-right {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* LEFT TEXT */
+.hero-title {
+    font-size: 4.3rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.hero-title span {
+    color: #C6FF00;
+}
+
+.hero-desc {
+    max-width: 480px;
+    color: #d0d0d0;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+.hero-btn-main {
+    background: #C6FF00;
+    color: black;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(198, 255, 0, 0.35);
+}
+
+.hero-btn-outline {
+    border: 2px solid #C6FF00;
+    color: #C6FF00;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* RIGHT IMAGE */
+.hero-img-wrapper {
+    width: 85%;
+    margin-left: auto;
+    border-radius: 22px;
+    border: 4px solid #0DFF72;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    border-radius: 22px;
+}
+
+/* ACTIVE PLAYERS CARD */
+.players-card {
+    position: absolute;
+    top: 500px;
+    right: 400px;
+    background: #0B0D10;
+    padding: 15px 22px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.25);
+    z-index: 2;
+}
+
+.players-card i {
+    color: #C6FF00;
+    font-size: 1.9rem;
+}
+
+.players-card h5 {
+    margin: 0;
+    font-weight: 700;
+    color: white;
+}
+
+
+
+/* ================= OUR GAMES SECTION ================= */
+.latest-games-section {
+    background: #000;
+    /* خلفية سوداء بالكامل */
+    padding: 120px 0;
+    position: relative;
+    z-index: 3;
+}
+
+.section-subtitle {
+    color: #C6FF00;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+/* Slider Container */
+.slider-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+/* Horizontal Scroll */
+.games-slider {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px;
+}
+
+.games-slider::-webkit-scrollbar {
+    display: none;
+    /* اخفاء الاسكرول */
+}
+
+.game-img {
+    width: 380px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #111;
+    transition: 0.3s;
+}
+
+.game-img:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px rgba(198, 255, 0, 0.4);
+}
+
+/* Arrow buttons */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 55px;
+    background: #0F1215;
+    border: none;
+    border-radius: 50%;
+    color: #C6FF00;
+    font-size: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.slider-btn:hover {
+    background: #C6FF00;
+    color: black;
+}
+
+.slider-btn.left {
+    left: 0;
+}
+
+.slider-btn.right {
+    right: 0;
+}
+
+/* View All Button */
+.view-all-btn {
+    background: #C6FF00;
+    color: #000;
+    padding: 12px 35px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.view-all-btn:hover {
+    background: #a6db00;
+}
+
+
+
+
+
+
+.section-subtitle {
+    color: #C6FF00;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+}
+
+.section-title {
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.highlight {
+    color: #C6FF00;
+}
+
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(198, 255, 0, 0.5);
+}
+
+.card-img-top.full-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card-title-fixed {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.text-success {
+    color: #C6FF00 !important;
+}
+
+
+
+
+
+
+
+
+/* ================= OUR GAMES SECTION - Logo Cards ================= */
+
+.game-logo-card {
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    background: #111;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(198, 255, 0, 0.3);
+    box-shadow: 0 0 10px rgba(198, 255, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.game-logo-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 35px rgba(198, 255, 0, 0.8);
+    border-color: #C6FF00;
+}
+
+.game-logo-img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    filter: brightness(1.2);
+}
+
+
+.games-slider {
+    gap: 20px;
+    padding: 15px 0;
+}
+
+.slider-btn {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+
+/* ================= TEAM SECTION HEADERS - وضوح العنوان ================= */
+/* ===== SUBTITLE ===== */
+.section-subtitle {
+    color: #C6FF00;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 1.3rem;
+}
+
+/* ===== MAIN TITLE ===== */
+.section-title {
+    color: #fff;
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+/* ===== DESCRIPTION TEXT ===== */
+.team-section .text-muted {
+    color: #cccccc !important;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+/* ===== GENERAL TEXT LAYER FIX ===== */
+.team-section h6,
+.team-section h2,
+.team-section p {
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== TEAM SECTION ===== */
+.team-section {
+    background: #0D1017;
+    color: white;
+}
+
+/* ===== MEMBER CARD ===== */
+.member-card {
+    background: transparent;
+    border: none;
+    border-radius: 15px;
+    padding-bottom: 0;
+    box-shadow: none;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== MEMBER IMAGE ===== */
+.team-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    filter: grayscale(100%);
+    transform: scale(1);
+    transition: all 0.5s ease;
+}
+
+.member-card:hover .team-img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(198, 255, 0, 0.5);
+}
+
+/* ===== MEMBER INFO OVERLAY ===== */
+.member-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 25px 15px 25px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+    color: white;
+    z-index: 5;
+}
+
+/* ===== MEMBER NAME ===== */
+.member-name {
+    color: white;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+/* ===== MEMBER TITLE ===== */
+.member-title {
+    color: #C6FF00;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+/* ===== MEMBER DESCRIPTION ===== */
+.member-desc {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+}
+
+/* ===== SIDE TAG ===== */
+.side-tag {
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    transform: rotate(90deg) translateY(-50%);
+    transform-origin: 100% 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    pointer-events: none;
+    z-index: 2;
+    color: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.member-card:hover .side-tag {
+    opacity: 1;
+    color: rgba(198, 255, 0, 0.5);
+}
+
+
+/* ================= CONTACT SECTION ================= */
+.contact-section {
+    background: #0D1017;
+    /* خلفية واضحة للسكشن */
+    color: white;
+    position: relative;
+    z-index: 999;
+    /* أعلى من overlay */
+    padding: 120px 0;
+}
+
+/* البطاقات داخل السكشن */
+.contact-card {
+    background: #11151A;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+/* بطاقات المعلومات */
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #191e25;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* أيقونات التواصل */
+.contact-icon {
+    font-size: 2.5rem;
+    color: #C6FF00;
+}
+
+/* بطاقات المجتمع */
+.community-card {
+    background: linear-gradient(135deg, #74ec39 0%, #29ff2d 50%, #009966 100%);
+    color: black;
+    font-weight: 600;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* أيقونات التواصل الاجتماعي */
+.social-icon {
+    font-size: 1.5rem;
+    color: black;
+    background: white;
+    border-radius: 50%;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    background: #eee;
+    transform: translateY(-3px);
+}
+
+/* نموذج الاتصال */
+.form-card {
+    background: #191e25;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/* حقول الإدخال */
+.contact-input {
+    background: #252a32;
+    border: 1px solid #333a45;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.contact-input:focus {
+    border-color: #C6FF00;
+    box-shadow: 0 0 0 0.25rem rgba(198, 255, 0, 0.25);
+}
+
+/* زر الإرسال */
+.send-btn {
+    background: #C6FF00;
+    color: black;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: #a6db00;
+}
+
+
+
+
+
+
+
+/* ================= FOOTER SECTION ================= */
+
+.main-footer {
+    background: #000;
+    /* خلفية سوداء بالكامل */
+    color: white;
+    padding-top: 50px;
+    padding-bottom: 30px;
+    position: relative;
+    /* مهم للظهور فوق أي overlay */
+    z-index: 1000;
+    /* أعلى من overlay */
+}
+
+/* Footer Headings (Games, Tournaments, Support) */
+.footer-heading {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Description Text */
+.footer-desc {
+    color: #a0a0a0;
+    /* لون رمادي خفيف */
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Footer Links Styling */
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #C6FF00;
+    /* تحويل اللون للأخضر الفاقع عند الـhover */
+}
+
+/* Social Icons */
+.footer-social-icon {
+    font-size: 1.4rem;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.footer-social-icon:hover {
+    color: #C6FF00;
+}
+
+/* Separator Line */
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Bottom Section (Copyright and Legal Links) */
+.footer-bottom-text {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+}
+
+.legal-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+    color: #C6FF00;
+}
+
+/* Navbar Brand Text (إذا لم تكن معرفة سابقاً) */
+.main-footer .brand-text {
+    color: #C6FF00;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* ================= GLOBAL - استعادة الخلفية ================= */
+/* إلغاء الـfixed background على الشاشات الصغيرة لتحسين الأداء */
+@media (max-width: 992px) {
+    body {
+        background: #0D1017 !important;
+        /* خلفية داكنة ثابتة فقط */
+        background-attachment: scroll;
+    }
+
+    body::before {
+        content: none;
+        /* إلغاء الـoverlay الثابت */
+    }
+}
+
+
+/* ================= NAVBAR - الضبط ================= */
+@media (max-width: 992px) {
+    .game-nav {
+        /* إطار بسيط تحت الـNavbar */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-collapse {
+        background: #000;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+
+    .nav-link {
+        margin: 5px 0;
+        padding-left: 10px;
+    }
+
+    .sign-btn {
+        margin-top: 15px;
+        width: 100%;
+    }
+}
+
+
+/* ================= HERO SECTION - الضبط ================= */
+@media (max-width: 992px) {
+    .hero-section {
+        padding: 150px 0 50px 0;
+        /* زيادة الـpadding العلوي بعد الـnavbar */
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        /* تصغير العنوان الرئيسي */
+        text-align: center;
+    }
+
+    .hero-desc {
+        text-align: center;
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-left .d-flex {
+        justify-content: center;
+        /* توسيط الأزرار */
+        flex-wrap: wrap;
+        /* السماح للأزرار بالنزول لسطر جديد */
+    }
+
+    .hero-btn-main,
+    .hero-btn-outline {
+        width: 100%;
+        /* جعل الأزرار تأخذ عرضاً كاملاً على الهواتف */
+        margin-bottom: 10px;
+    }
+
+    .hero-right {
+        margin-top: 30px;
+    }
+
+    .hero-img-wrapper {
+        width: 100%;
+        /* عرض كامل للصورة */
+        margin: 0 auto;
+    }
+
+    /* Active Players Card - نقل موقعه ليناسب الشاشات الصغيرة */
+    .players-card {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin: 20px auto 0 auto;
+        width: 80%;
+        max-width: 300px;
+    }
+}
+
+
+/* ================= GENERAL SECTIONS - الضبط ================= */
+@media (max-width: 768px) {
+    .py-5 {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+    }
+}
+
+
+/* ================= OUR GAMES SECTION - الضبط ================= */
+@media (max-width: 992px) {
+
+    /* إخفاء الأسهم على الشاشات الصغيرة لأنه يمكن للمستخدم التمرير بإصبعه */
+    .slider-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-img {
+        width: 250px;
+        /* تصغير حجم صور الألعاب */
+        height: 180px;
+    }
+
+    .game-logo-card {
+        width: 100px;
+        /* تصغير حجم كروت الشعارات */
+        height: 100px;
+    }
+}
+
+
+/* ================= WHAT WE DO SECTION - الضبط ================= */
+/* في Bootstrap الـcol-md-3 يتحول لـcol-12 تلقائياً على الشاشات الصغيرة، لكن يمكن تحسينه */
+@media (max-width: 768px) {
+    .card-title-fixed {
+        font-size: 1.3rem;
+    }
+
+    .what-we-do .card {
+        padding: 30px !important;
+    }
+
+    .what-we-do .col-md-3 {
+        width: 50%;
+        /* عرض كارتين في كل صف على التابلت والهواتف الأفقية */
+    }
+}
+
+@media (max-width: 576px) {
+    .what-we-do .col-md-3 {
+        width: 100%;
+        /* كارت واحد في كل صف على الهواتف الصغيرة */
+    }
+}
+
+
+/* ================= TEAM SECTION - الضبط ================= */
+/* Bootstrap يضبط الـcol-lg-3 لـcol-md-6 تلقائياً (كارتين بالصف على التابلت) */
+@media (max-width: 768px) {
+    .team-section .text-muted {
+        font-size: 1rem;
+    }
+
+    .member-info {
+        padding: 15px;
+        /* تقليل الـpadding الداخلي */
+    }
+
+    .member-name {
+        font-size: 1.3rem;
+        /* تصغير اسم العضو */
+    }
+
+    .side-tag {
+        font-size: 1rem;
+        /* تصغير الـtag الجانبي */
+        padding: 5px 10px;
+    }
+}
+
+
+/* ================= CONTACT SECTION - الضبط ================= */
+@media (max-width: 992px) {
+
+    /* عكس ترتيب الأعمدة لكي يظهر الـForm أولاً على الهواتف */
+    .contact-section .row {
+        flex-direction: column-reverse;
+    }
+
+    .form-card {
+        padding: 30px !important;
+    }
+
+    .info-card {
+        padding: 20px !important;
+    }
+
+    .community-card {
+        margin-top: 30px !important;
+    }
+
+    /* جعل حقول الاسم الأول والأخير تأخذ عرضاً كاملاً */
+    .contact-section .row.g-3>div {
+        width: 100%;
+    }
+}
+
+
+/* ================= FOOTER - الضبط ================= */
+@media (max-width: 768px) {
+
+    .main-footer .col-lg-4,
+    .main-footer .col-lg-2,
+    .main-footer .col-lg-3 {
+        margin-bottom: 25px !important;
+        /* مسافة بين الأعمدة العمودية */
+    }
+
+    .footer-heading {
+        margin-bottom: 10px;
+    }
+
+    /* إعادة ترتيب الـcopyright والروابط القانونية */
+    .footer-bottom-text {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .legal-links {
+        margin-top: 10px;
+        gap: 20px !important;
+        justify-content: center;
+    }
+}
